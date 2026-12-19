@@ -24,6 +24,8 @@ import {
 import config from './src/site.config.ts'
 
 // https://astro.build/config
+const localPreview = process.env.ASTRO_LOCAL === '1'
+
 export default defineConfig({
   // [Basic]
   site: 'https://astro-pure.js.org',
@@ -37,7 +39,7 @@ export default defineConfig({
 
   // [Adapter]
   // https://docs.astro.build/en/guides/deploy/
-  adapter: vercel(),
+  adapter: localPreview ? undefined : vercel(),
   // output: 'server',
   output: 'static',
   // Local (standalone)
@@ -116,7 +118,15 @@ export default defineConfig({
     svgo: true,
     // Enable font preloading and optimization
     // https://docs.astro.build/en/reference/experimental-flags/fonts/
-    fonts: [
+    fonts: localPreview ? [{
+      provider: 'local',
+      name: 'Satoshi',
+      cssVariable: '--font-satoshi',
+      variants: [
+        { src: ['./src/assets/fonts/satoshi-normal.woff2'], weight: 500, style: 'normal' },
+        { src: ['./src/assets/fonts/satoshi-italic.woff2'], weight: 500, style: 'italic' }
+      ]
+    }] : [
       {
         provider: fontProviders.fontshare(),
         name: 'Satoshi',

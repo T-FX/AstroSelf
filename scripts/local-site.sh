@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 bun_run() {
-  npm exec --yes --package=bun@1.5.0 -- bun "$@"
+  ASTRO_LOCAL=1 npm exec --yes --package=bun@1.5.0 -- bun "$@"
 }
 case "${1:-}" in
   dev)
