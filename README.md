@@ -92,7 +92,7 @@ To spend more time coding and less time fiddling with whitespace, this project u
 
 Other third party references are on [Docs#Contributions](https://astro-pure.js.org/docs/advanced/thanks). Appreciate for all open source libraries.
 
-### License
+## License
 
 This project is licensed under the Apache 2.0 License.
 
